@@ -519,6 +519,10 @@ footer{background-size:100% 1.5px}
 @media (max-width:1020px){.values{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.values{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.value .hex-glow{animation:none}}
+
+.value .value-mascot{position:relative;z-index:3;display:block;width:88%;height:40%;object-fit:contain;margin:8px auto 0;filter:drop-shadow(0 0 9px rgba(255,214,110,.55)) drop-shadow(0 0 24px rgba(255,190,60,.30));animation:mascotFloat 3.4s ease-in-out infinite alternate}@keyframes mascotFloat{from{transform:translateY(3px)}to{transform:translateY(-4px)}}.values>.value:nth-child(2) .value-mascot{animation-delay:.6s}.values>.value:nth-child(3) .value-mascot{animation-delay:1.2s}.values>.value:nth-child(4) .value-mascot{animation-delay:1.8s}@media (prefers-reduced-motion: reduce){.value .value-mascot{animation:none}}
+#mission .clubs{padding:26px 0 6px}
+@media (min-width:1021px){.values .value{padding-top:9%}.value .value-mascot{height:20%;margin-top:6px}}
 </style>
 </head>
 <body>
@@ -618,6 +622,9 @@ footer{background-size:100% 1.5px}
       <div class="sec-head">
       <h2 data-i18n="missionTitle">百場全馬，長期自律，專注訓練</h2>
       <div class="en">Our Mission</div>
+    </div>
+    <div class="prose">
+      <p data-i18n="missionP1">OC 100 Marathon Club 由 <strong>WUDONG</strong> 創立。他自 2008 年起長期堅持訓練，2009 年在上海完成人生首馬；此後十七年不曾停下腳步——最近三年開始，平均每個季度一場全馬，是他檢測日常有氧耐力與核心訓練效果的方式。</p>
     </div>
     <div class="medal-wall">
       <figure class="medal-slot"><img src="images/medals/medal-01.jpg" alt="第1場獎牌" loading="lazy"><span class="medal-num">001</span></figure>
@@ -721,14 +728,32 @@ footer{background-size:100% 1.5px}
       <div class="medal-slot empty heart"><img class="medal-heart" src="images/embroidered-heart-purple.png" alt="" style="animation-delay:3.57s"><span class="medal-num">099</span></div>
       <div class="medal-slot empty heart"><img class="medal-heart" src="images/embroidered-heart-red.png" alt="" style="animation-delay:3.6s"><span class="medal-num">100</span></div>
     </div>
-    <div class="prose">
-      <p data-i18n="missionP1">OC 100 Marathon Club 由 <strong>WUDONG</strong> 創立。他自 2008 年起長期堅持訓練，2009 年在上海完成人生首馬；此後十七年不曾停下腳步——最近三年開始，平均每個季度一場全馬，是他檢測日常有氧耐力與核心訓練效果的方式。</p>
+    <section class="clubs">
+    <div class="sec-head">
+      <img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="float:right;width:76px;height:auto;margin:2px 0 10px 16px">
+      <h2 data-i18n="futureClubsTitle">未來運動俱樂部 · 預熱</h2>
+      <div class="en">Coming Soon: More Sports Clubs — Meet the Yilong Mascots</div>
+      <p>足球、馬拉松、高爾夫、鐵人三項——更多運動俱樂部正在路上，先用一龍吉祥物跟大家打個招呼。<br>Soccer, marathon, golf, and triathlon — more sports clubs are on the way. Meet the Yilong mascots first.</p>
+      <p>這四項運動，是我們俱樂部的四大板塊——因為它們都需要長期的、系統的、科學的訓練計劃。<br>These four sports are the club's four pillars — each demands a long-term, systematic, scientific training plan.</p>
     </div>
+    <div class="club-media">
+      <div class="club-row-label" data-i18n="clubLabelGold">七彩一龍 Elon</div>
+      <figure class="club-grid">
+        <img src="images/yilong-rainbow-plush-4sports-grid-framed-v1.jpg" alt="七彩一龍四項運動田字格：馬拉松 Marathon、足球 Soccer、高爾夫 Golf、鐵人三項 Triathlon" loading="lazy">
+        <figcaption data-i18n="sportsCaption">馬拉松 · 足球 · 高爾夫 · 鐵人三項</figcaption>
+      </figure>
+      <div class="club-row-label" data-i18n="clubLabelRainbow">七彩和龍 Elon</div>
+      <figure class="club-grid">
+        <img src="images/yilong-rainbow-4sports-grid-framed-v1.jpg" alt="七彩和龍四項運動田字格：馬拉松 Marathon、足球 Soccer、高爾夫 Golf、鐵人三項 Triathlon" loading="lazy">
+        <figcaption data-i18n="sportsCaption">馬拉松 · 足球 · 高爾夫 · 鐵人三項</figcaption>
+      </figure>
+    </div>
+</section>
     <div class="values values-motto">
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m1Title">善良</b><span class="hearts"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span></div><span data-i18n="m1Desc">與人為善，日行一善，上善若水。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m2Title">誠實</b><span class="hearts"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span></div><span data-i18n="m2Desc">以誠相待，腳踏實地，真心誠意。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m3Title">勤奮</b><span class="hearts"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span></div><span data-i18n="m3Desc">當目標明確，日復一日，年復一年。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m4Title">堅持</b><span class="hearts"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div><span data-i18n="m4Desc">無論出現折角與瓶頸，樂永直前。</span></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m1Title">善良</b><span class="hearts"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span></div><span data-i18n="m1Desc">與人為善，日行一善，上善若水。</span><img class="value-mascot" src="images/mascot-plush-marathon.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m2Title">誠實</b><span class="hearts"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span></div><span data-i18n="m2Desc">以誠相待，腳踏實地，真心誠意。</span><img class="value-mascot" src="images/mascot-plush-soccer.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m3Title">勤奮</b><span class="hearts"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span></div><span data-i18n="m3Desc">當目標明確，日復一日，年復一年。</span><img class="value-mascot" src="images/mascot-plush-golf.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="m4Title">堅持</b><span class="hearts"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div><span data-i18n="m4Desc">無論出現折角與瓶頸，樂永直前。</span><img class="value-mascot" src="images/mascot-plush-triathlon.png" alt="" loading="lazy"></div>
     </div>
     <div class="prose">
       <p data-i18n="missionP2">俱樂部以創始人的<strong>家庭文化為模板</strong>：一位父親用日復一日的訓練，影響自己的孩子，也希望把這份正面能量傳給更多家庭、個人與青少年團體。我們相信，真正的終點不是第一百場比賽，而是<strong>健康的身體、自律的人生，和一家人溫馨的生活</strong>。</p>
@@ -742,10 +767,10 @@ footer{background-size:100% 1.5px}
       <div class="vroot-chain"><span class="nav-chain" aria-hidden="true"><img src="images/seven-fold-mark-v3.svg" alt=""><span class="nc-b"><img src="images/seven-fold-mark-v3.svg" alt=""></span><img class="nc-c" src="images/seven-fold-mark-v3.svg" alt=""></span></div> <div class="vroot-row"><div class="vroot-head"><b data-i18n="root4Word">一百馬</b><span class="vroot-tag" data-i18n="root4Tag">目標</span></div><p data-i18n="root4Text">我們將原動力、專注力、時間管理轉換成深度學習的能力，直至達成目標。</p></div>
     </div>
     <div class="values">
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v1Title">家庭</b><span class="hearts"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span></div><span data-i18n="v1Desc">一切的起點。以家庭文化為模板，一家人一起運動、一起成長。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v2Title">自律</b><span class="hearts"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span></div><span data-i18n="v2Desc">日復一日的訓練，每一次進步細小到幾乎無法察覺，卻從不缺席。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v3Title">熱愛</b><span class="hearts"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span></div><span data-i18n="v3Desc">對跑步、對足球、對生活的熱愛，是十七年不間斷的燃料。</span></div>
-      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v4Title">科學</b><span class="hearts"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div><span data-i18n="v4Desc">科學訓練、科學恢復。由第一性原理產生的飛輪效應，推動飛輪越轉越快。</span></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v1Title">家庭</b><span class="hearts"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span></div><span data-i18n="v1Desc">一切的起點。以家庭文化為模板，一家人一起運動、一起成長。</span><img class="value-mascot" src="images/mascot-wc-marathon.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v2Title">自律</b><span class="hearts"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span></div><span data-i18n="v2Desc">日復一日的訓練，每一次進步細小到幾乎無法察覺，卻從不缺席。</span><img class="value-mascot" src="images/mascot-wc-soccer.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v3Title">熱愛</b><span class="hearts"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span></div><span data-i18n="v3Desc">對跑步、對足球、對生活的熱愛，是十七年不間斷的燃料。</span><img class="value-mascot" src="images/mascot-wc-golf.png" alt="" loading="lazy"></div>
+      <div class="value"><img class="hex-frame" src="images/hexframe-fourimages-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><div class="value-head"><b data-i18n="v4Title">科學</b><span class="hearts"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div><span data-i18n="v4Desc">科學訓練、科學恢復。由第一性原理產生的飛輪效應，推動飛輪越轉越快。</span><img class="value-mascot" src="images/mascot-wc-triathlon.png" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -773,29 +798,7 @@ footer{background-size:100% 1.5px}
   </div>
 </section>
 
-<section class="clubs">
-  <div class="wrap">
-    <div class="sec-head">
-      <img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="float:right;width:76px;height:auto;margin:2px 0 10px 16px">
-      <h2 data-i18n="futureClubsTitle">未來運動俱樂部 · 預熱</h2>
-      <div class="en">Coming Soon: More Sports Clubs — Meet the Yilong Mascots</div>
-      <p>足球、馬拉松、高爾夫、鐵人三項——更多運動俱樂部正在路上，先用一龍吉祥物跟大家打個招呼。<br>Soccer, marathon, golf, and triathlon — more sports clubs are on the way. Meet the Yilong mascots first.</p>
-      <p>這四項運動，是我們俱樂部的四大板塊——因為它們都需要長期的、系統的、科學的訓練計劃。<br>These four sports are the club's four pillars — each demands a long-term, systematic, scientific training plan.</p>
-    </div>
-    <div class="club-media">
-      <div class="club-row-label" data-i18n="clubLabelGold">七彩一龍 Elon</div>
-      <figure class="club-grid">
-        <img src="images/yilong-rainbow-plush-4sports-grid-framed-v1.jpg" alt="七彩一龍四項運動田字格：馬拉松 Marathon、足球 Soccer、高爾夫 Golf、鐵人三項 Triathlon" loading="lazy">
-        <figcaption data-i18n="sportsCaption">馬拉松 · 足球 · 高爾夫 · 鐵人三項</figcaption>
-      </figure>
-      <div class="club-row-label" data-i18n="clubLabelRainbow">七彩和龍 Elon</div>
-      <figure class="club-grid">
-        <img src="images/yilong-rainbow-4sports-grid-framed-v1.jpg" alt="七彩和龍四項運動田字格：馬拉松 Marathon、足球 Soccer、高爾夫 Golf、鐵人三項 Triathlon" loading="lazy">
-        <figcaption data-i18n="sportsCaption">馬拉松 · 足球 · 高爾夫 · 鐵人三項</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+
 <div class="moved-fleurs" aria-hidden="true"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"></div>
 <section class="medals-link">
   <div class="wrap" style="text-align:center;padding:24px 0">

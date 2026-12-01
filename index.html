@@ -523,6 +523,15 @@ footer{background-size:100% 1.5px}
 .value .value-mascot{position:relative;z-index:3;display:block;width:88%;height:40%;object-fit:contain;margin:8px auto 0;filter:drop-shadow(0 0 9px rgba(255,214,110,.55)) drop-shadow(0 0 24px rgba(255,190,60,.30));animation:mascotFloat 3.4s ease-in-out infinite alternate}@keyframes mascotFloat{from{transform:translateY(3px)}to{transform:translateY(-4px)}}.values>.value:nth-child(2) .value-mascot{animation-delay:.6s}.values>.value:nth-child(3) .value-mascot{animation-delay:1.2s}.values>.value:nth-child(4) .value-mascot{animation-delay:1.8s}@media (prefers-reduced-motion: reduce){.value .value-mascot{animation:none}}
 #mission .clubs{padding:26px 0 6px}
 @media (min-width:1021px){.values .value{padding-top:9%}.value .value-mascot{height:20%;margin-top:6px}}
+
+/* === race cards: SQUARE + hexagram frame + sweep + running mascots (preview v2) === */
+.race{box-sizing:border-box;aspect-ratio:1/1;position:relative;overflow:hidden;border:22px solid transparent;border-image:url(images/hexframe-fourimages-v1.png) 90 round;border-radius:0;padding:14px 16px}
+.race-glow{position:absolute;inset:-22px;border:22px solid transparent;border-image:url(images/hexagram-frame-rainbow-v1.png) 90 round;pointer-events:none;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 6px rgba(255,214,110,.95));-webkit-mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);animation:hexSweep 3s linear infinite}
+.race-mascots{position:absolute;left:14px;bottom:10px;width:80px;pointer-events:none;line-height:0}
+.race-mascots img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 7px rgba(255,214,110,.5));animation:mascotFloat 3.4s ease-in-out infinite alternate}
+.race-mascots img+img{margin-top:2px;animation-delay:.7s}
+@media (max-width:760px){.race{padding:12px 14px;gap:14px}.race .date{width:66px}.race h3{font-size:16px}.race p{font-size:12px;line-height:1.5}.race .chip,.race .reg-link{font-size:12px}}
+@media (prefers-reduced-motion: reduce){.race-glow{animation:none}.race-mascots img{animation:none}}
 </style>
 </head>
 <body>
@@ -810,38 +819,38 @@ footer{background-size:100% 1.5px}
       <p data-i18n="calIntro">俱樂部每年固定參加四場全馬：2 月 Surf City、3 月 Los Angeles、5 月 OC、10 月 Long Beach。</p>
     </div>
     <div class="races">
-      <div class="race">
+      <div class="race"><span class="race-glow" aria-hidden="true"></span>
         <div class="date"><b>2/7</b><span>2027 · SUN</span></div>
         <div>
           <h3>Surf City Marathon · Huntington Beach</h3>
           <p data-i18n="race1Desc">創始人全馬出賽；次子 Ethan 同日迎來人生第一場半程馬拉松——父子同場。</p>
           <span class="chip gold" data-i18n="race1Chip">已報名</span><a class="reg-link" href="https://www.runsurfcity.com/2027" target="_blank" rel="noopener noreferrer" data-i18n="raceRegLink">官方報名 ↗</a>
         </div>
-      </div>
-      <div class="race">
+      <span class="race-mascots" aria-hidden="true"><img src="images/mascot-plush-marathon.png" alt=""><img src="images/mascot-wc-marathon.png" alt=""></span></div>
+      <div class="race"><span class="race-glow" aria-hidden="true"></span>
         <div class="date"><b>3/7</b><span>2027 · SUN</span></div>
         <div>
           <h3>Los Angeles Marathon</h3>
           <p data-i18n="race2Desc">ASICS 冠名賽事，創始人分入 Corral B 前排種子區出發。</p>
           <span class="chip gold" data-i18n="race2Chip">已報名 · Corral B</span><a class="reg-link" href="https://mccourtfoundation.org/event/los-angeles-marathon/register" target="_blank" rel="noopener noreferrer" data-i18n="raceRegLink">官方報名 ↗</a>
         </div>
-      </div>
-      <div class="race">
+      <span class="race-mascots" aria-hidden="true"><img src="images/mascot-plush-marathon.png" alt=""><img src="images/mascot-wc-marathon.png" alt=""></span></div>
+      <div class="race"><span class="race-glow" aria-hidden="true"></span>
         <div class="date"><b>5/2</b><span>2027 · SUN</span></div>
         <div>
           <h3>OC Marathon · Orange County</h3>
           <p data-i18n="race3Desc">主場賽事。創始人連續完賽 2024、2025、2026 三屆，2027 Legacy Runner 資格已獲賽事總監親自確認——號碼布將印上 Legacy 標示。（已報名）</p>
           <span class="chip" data-i18n="race3Chip">Legacy Runner 資格已確認</span><a class="reg-link" href="https://runsignup.com/Race/Register?raceId=133058" target="_blank" rel="noopener noreferrer" data-i18n="raceRegLink">官方報名 ↗</a>
         </div>
-      </div>
-      <div class="race">
+      <span class="race-mascots" aria-hidden="true"><img src="images/mascot-plush-marathon.png" alt=""><img src="images/mascot-wc-marathon.png" alt=""></span></div>
+      <div class="race"><span class="race-glow" aria-hidden="true"></span>
         <div class="date"><b>10/2–3</b><span>2027</span></div>
         <div>
           <h3>Long Beach Marathon</h3>
           <p data-i18n="race4Desc">創始人第 11 次參賽；與 Surf City、OC 串連，再次挑戰 Beach Cities Challenge 三場連續達標。（已報名）</p>
           <span class="chip" data-i18n="race4Chip">年度收官站</span><a class="reg-link" href="https://www.runlongbeach.com/marathon" target="_blank" rel="noopener noreferrer" data-i18n="raceRegLink">官方報名 ↗</a>
         </div>
-      </div>
+      <span class="race-mascots" aria-hidden="true"><img src="images/mascot-plush-marathon.png" alt=""><img src="images/mascot-wc-marathon.png" alt=""></span></div>
     </div>
   </div>
 </section>

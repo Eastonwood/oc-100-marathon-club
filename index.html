@@ -539,6 +539,11 @@ footer{background-size:100% 1.5px}
 .doc:last-child{border-bottom:16px solid transparent;border-image:url(images/hexframe-fourimages-v1.png) 90 round}
 .doc-glow{position:absolute;inset:-16px;border:16px solid transparent;border-image:url(images/hexagram-frame-rainbow-v1.png) 90 round;pointer-events:none;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 6px rgba(255,214,110,.95));-webkit-mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);animation:hexSweep 3s linear infinite}
 @media (prefers-reduced-motion: reduce){.doc-glow{animation:none}}
+
+/* Badge cards: framed badges span the card's full width, matching the framed dragon above (Easton 2026-12-01) */
+.badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 56px);height:auto;aspect-ratio:1/1;margin:0 -28px 20px}
+.badge-grid .badge-spin-wrap>img:not(.hex-glow),.badge-grid .family-badge-wrap>img:not(.hex-glow){width:100%;height:100%}
+@media (max-width:760px){.badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 32px);margin:0 -16px 20px}}
 </style>
 </head>
 <body>

@@ -544,6 +544,19 @@ footer{background-size:100% 1.5px}
 .badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 56px);height:auto;aspect-ratio:1/1;margin:0 -28px 20px}
 .badge-grid .badge-spin-wrap>img:not(.hex-glow),.badge-grid .family-badge-wrap>img:not(.hex-glow){width:100%;height:100%}
 @media (max-width:760px){.badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 32px);margin:0 -16px 20px}}
+
+/* Medal wall Heart Bridge chains (preview 2026-12-01): 2-link chains above each medal frame, 3-link chains at its side, scaled to the gaps, tumbling and glowing like the site's other chains, never touching the gold ropes */
+.medal-wall .hb-lane{position:absolute;inset:0;pointer-events:none;z-index:4}
+.mw-chain{position:absolute;transform:translate(-50%,-50%);line-height:0}
+.mw2,.mw3{display:inline-flex;align-items:center;perspective:600px;line-height:0}
+.mw2 img,.mw3 img{display:block;width:var(--mw);height:auto;animation:tumbleX 12s linear infinite,chainGlow 2.4s ease-in-out infinite;transform-origin:50% 50%}
+.mw2 .nc-b,.mw3 .nc-b{display:block;width:var(--mw);flex:0 0 auto;margin-left:calc(var(--mw)*-.1406);transform:scaleY(-1);perspective:600px}
+.mw2 .nc-b img,.mw3 .nc-b img{width:100%}
+.mw2 .nc-b img{animation-delay:0s,1.2s}
+.mw3 .nc-b img{animation-delay:0s,.8s}
+.mw3 .nc-c{margin-left:calc(var(--mw)*-.1406);animation-delay:0s,1.6s}
+.mw3v{transform:translate(-50%,-50%) rotate(90deg)}
+@media (prefers-reduced-motion: reduce){.mw2 img,.mw3 img{animation:none}}
 </style>
 </head>
 <body>
@@ -1488,5 +1501,70 @@ footer{background-size:100% 1.5px}
     });
   })();
 </script>
-<script>(function(){var hb=document.querySelector(".family-badge-wrap .family-hb");var glows=document.querySelectorAll(".family-badge-wrap .fh-glow");if(!hb||glows.length!==8)return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var last=-1;function angleDeg(){var t=getComputedStyle(hb).transform;if(!t||t==="none")return 0;var m=t.match(/matrix(?:3d)?\(([^)]+)\)/);if(!m)return 0;var p=m[1].split(",").map(Number);var a=p[0],b=p[1];var deg=Math.atan2(b,a)*180/Math.PI;return (deg+360)%360;}function tick(){var idx=Math.round(angleDeg()/45)%8;if(idx!==last){for(var i=0;i<glows.length;i++){glows[i].classList.toggle("on",i===idx);}last=idx;}}setInterval(tick,120);tick();})();</script></body>
+<script>(function(){var hb=document.querySelector(".family-badge-wrap .family-hb");var glows=document.querySelectorAll(".family-badge-wrap .fh-glow");if(!hb||glows.length!==8)return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var last=-1;function angleDeg(){var t=getComputedStyle(hb).transform;if(!t||t==="none")return 0;var m=t.match(/matrix(?:3d)?\(([^)]+)\)/);if(!m)return 0;var p=m[1].split(",").map(Number);var a=p[0],b=p[1];var deg=Math.atan2(b,a)*180/Math.PI;return (deg+360)%360;}function tick(){var idx=Math.round(angleDeg()/45)%8;if(idx!==last){for(var i=0;i<glows.length;i++){glows[i].classList.toggle("on",i===idx);}last=idx;}}setInterval(tick,120);tick();})();</script>
+<script>
+(function(){
+var wall=document.querySelector('.medal-wall'); if(!wall) return;
+var MARK='images/seven-fold-mark-v3.svg';
+var layer=document.createElement('div'); layer.className='hb-lane'; wall.appendChild(layer);
+var rafPending=false;
+function chainHTML(links){
+  var h='';
+  for(var i=0;i<links;i++){
+    if(i%2===1) h+='<span class="nc-b"><img src="'+MARK+'" alt=""></span>';
+    else h+='<img class="'+(i===2?'nc-c':'')+'" src="'+MARK+'" alt="">';
+  }
+  return h;
+}
+function build(){
+  layer.innerHTML='';
+  var slots=[].slice.call(wall.querySelectorAll('.medal-slot'));
+  if(!slots.length) return;
+  var wr=wall.getBoundingClientRect();
+  var rows={}, cols={};
+  slots.forEach(function(s){ var r=s.getBoundingClientRect();
+    var rt=Math.round(r.top-wr.top), cl=Math.round(r.left-wr.left);
+    (rows[rt]=rows[rt]||[]).push(r); (cols[cl]=cols[cl]||[]).push(r); });
+  var rowKeys=Object.keys(rows).map(Number).sort(function(a,b){return a-b;});
+  var colKeys=Object.keys(cols).map(Number).sort(function(a,b){return a-b;});
+  var rowTop=rowKeys.map(function(k){return rows[k][0].top-wr.top;});
+  var rowBot=rowKeys.map(function(k){return rows[k][0].bottom-wr.top;});
+  var colLeft=colKeys.map(function(k){return cols[k][0].left-wr.left;});
+  var colRight=colKeys.map(function(k){return cols[k][0].right-wr.left;});
+  var R=rowKeys.length, C=colKeys.length;
+  var laneY=[rowTop[0]/2]; for(var j=0;j<R-1;j++) laneY.push((rowBot[j]+rowTop[j+1])/2); laneY.push((rowBot[R-1]+wr.height)/2);
+  var laneX=[colLeft[0]/2]; for(var i=0;i<C-1;i++) laneX.push((colRight[i]+colLeft[i+1])/2); laneX.push((colRight[C-1]+wr.width)/2);
+  var gapX=colLeft[1]-colRight[0], gapY=rowTop[1]-rowBot[0], gw=Math.min(gapX,gapY);
+  /* mark is a square SVG whose visible bridge band is ~27% of its height: size it so the visible strokes keep >=1.5px clear of the gold ropes on both sides */
+  var ms=(gw-3)/0.27;
+  var cellW=colRight[0]-colLeft[0], cellH=rowBot[0]-rowTop[0];
+  ms=Math.min(ms,(cellW-4)/1.70,(cellH-4)/2.49);
+  var frag=document.createDocumentFragment();
+  for(var r2=0;r2<R;r2++){
+    for(var c2=0;c2<C;c2++){
+      var cx=(colLeft[c2]+colRight[c2])/2, cy=(rowTop[r2]+rowBot[r2])/2;
+      var top=document.createElement('span');
+      top.className='mw-chain mw2';
+      top.style.left=cx+'px'; top.style.top=laneY[r2]+'px'; top.style.setProperty('--mw',ms+'px');
+      top.innerHTML=chainHTML(2);
+      frag.appendChild(top);
+      var side=document.createElement('span');
+      side.className='mw-chain mw3v';
+      side.style.left=laneX[c2]+'px'; side.style.top=cy+'px'; side.style.setProperty('--mw',ms+'px');
+      side.innerHTML='<span class="mw3">'+chainHTML(3)+'</span>';
+      frag.appendChild(side);
+    }
+  }
+  layer.appendChild(frag);
+  wall.dataset.chains='rows:'+R+' cols:'+C+' ms:'+ms.toFixed(1);
+}
+function schedule(){ if(rafPending) return; rafPending=true; requestAnimationFrame(function(){ rafPending=false; build(); }); }
+if(document.readyState==='complete') build(); else window.addEventListener('load', build);
+window.addEventListener('resize', schedule);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+build();
+})();
+
+</script>
+</body>
 </html>

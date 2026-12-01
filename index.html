@@ -545,11 +545,9 @@ footer{background-size:100% 1.5px}
 .badge-grid .badge-spin-wrap>img:not(.hex-glow),.badge-grid .family-badge-wrap>img:not(.hex-glow){width:100%;height:100%}
 @media (max-width:760px){.badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 32px);margin:0 -16px 20px}}
 
-/* Medal wall lanes (2026-12-01): 64 hexagrams in the channels between medal frames at the ORIGINAL spacing; glyph size fitted to the channel width; S current */
-.medal-wall .lane-canvas,.medal-wall .lane-svg{position:absolute;inset:0;pointer-events:none;z-index:4}
-.medal-wall .lane-svg path.pulse-w{fill:none;stroke:#FFD76E;stroke-width:6;stroke-linecap:round;opacity:.28}
-.medal-wall .lane-svg path.pulse-c{fill:none;stroke:#FFF3C4;stroke-width:2;stroke-linecap:round}
-@media (prefers-reduced-motion: reduce){.medal-wall .lane-svg{display:none}}
+/* Medal wall lanes (2026-12-01): 64 hexagrams in the channels between medal frames at the ORIGINAL spacing; glyph size fitted to the channel width; a soft glow flows along the route (no line) */
+.medal-wall .lane-canvas{position:absolute;inset:0;pointer-events:none;z-index:4}
+.medal-wall .lane-glow{position:absolute;inset:0;pointer-events:none;z-index:5}
 </style>
 </head>
 <body>
@@ -1511,13 +1509,12 @@ var SEQ=[['\u4E7E','\u4E7E'],['\u5764','\u5764'],['\u574E','\u9707'],['\u826E','
 var HEX=SEQ.map(function(p){ return TRI[p[1]].concat(TRI[p[0]]); }); /* lines bottom->top: lower + upper; SEQ pairs are (upper, lower) */
 var HEARTS=['#D32A31','#1976D2','#FF7A00','#2FA84F','#DB5288','#F0B429','#7EC8E3','#A16DC0'];
 var cv=document.createElement('canvas'); cv.className='lane-canvas'; wall.appendChild(cv);
-var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','lane-svg'); wall.appendChild(svg);
-var pulseAnims=[];
+var gv=document.createElement('canvas'); gv.className='lane-glow'; wall.appendChild(gv);
+var rafId=0, GLYPHS=[];
 var GM={W:10,T:1,LP:1.2};
-function glyph(ctx,cx,cy,lines,colour,rot){
+function drawGlyph(ctx,cx,cy,lines,rot){
   var W=GM.W,T=GM.T,P=GM.LP;
   ctx.save(); ctx.translate(cx,cy); if(rot) ctx.rotate(rot);
-  ctx.fillStyle=colour;
   var n=lines.length, H=(n-1)*P+T;
   for(var i=0;i<n;i++){
     var y=-H/2+(n-1-i)*P;
@@ -1525,6 +1522,11 @@ function glyph(ctx,cx,cy,lines,colour,rot){
     else { ctx.fillRect(-W/2,y,W/2-1.2,T); ctx.fillRect(1.2,y,W/2-1.2,T); }
   }
   ctx.restore();
+}
+function glyph(ctx,cx,cy,lines,colour,rot){
+  GLYPHS.push([cx,cy,lines,rot||0]);
+  ctx.fillStyle=colour;
+  drawGlyph(ctx,cx,cy,lines,rot);
 }
 /* place n glyphs of along-size A into segment [s,e] with exactly >=1px gaps, pack centred; returns centres in s->e order */
 function pack(s,e,A){
@@ -1535,7 +1537,7 @@ function pack(s,e,A){
   return out;
 }
 function build(){
-  pulseAnims.forEach(function(a){a.cancel();}); pulseAnims=[];
+  if(rafId) cancelAnimationFrame(rafId); rafId=0; GLYPHS=[];
   var slots=[].slice.call(wall.querySelectorAll('.medal-slot'));
   var wr=wall.getBoundingClientRect();
   var rows={}, cols={};
@@ -1579,25 +1581,53 @@ function build(){
       for(var q2=0;q2<centres2.length;q2++){ glyph(ctx, centres2[q2], laneY[lj], HEX[p%64], HEARTS[p%8], 0); p++; }
     }
   }
-  /* current: S road through the horizontal lanes, down the side lanes */
-  svg.setAttribute('viewBox','0 0 '+wr.width+' '+wr.height);
-  svg.setAttribute('width',wr.width); svg.setAttribute('height',wr.height);
+  /* Flowing glow (Easton 2026-12-01): NO line - a soft light travels his route (perimeter loop, then S 001->100, then a big loop back to 001; 24s cycle) and the hexagrams themselves light up as it passes */
   var x0=laneX[0], xL=laneX[laneX.length-1], y0=laneY[0], yL=laneY[laneY.length-1];
-  /* Easton's route (2026-12-01): one big perimeter loop, then S from 001 to 100, then a big loop back to 001, repeat; ~24s per cycle */
-  var d='M '+x0+' '+y0+' L '+xL+' '+y0+' L '+xL+' '+yL+' L '+x0+' '+yL+' L '+x0+' '+y0;
+  var pts=[[x0,y0],[xL,y0],[xL,yL],[x0,yL],[x0,y0]];
   for(var k=0;k<laneY.length;k++){
     var xb=(k%2===0) ? xL : x0;
-    if(k>0) d += ' L '+((k%2===1) ? xL : x0)+' '+laneY[k];
-    d += ' L '+xb+' '+laneY[k];
+    if(k>0) pts.push([(k%2===1) ? xL : x0, laneY[k]]);
+    pts.push([xb,laneY[k]]);
   }
-  d += ' L '+x0+' '+yL+' L '+x0+' '+y0;
-  svg.innerHTML='<path class="pulse-w" d="'+d+'"/><path class="pulse-c" d="'+d+'"/>';
+  pts.push([x0,yL],[x0,y0]);
+  var cum=[0], TL=0;
+  for(var sg=1; sg<pts.length; sg++){ TL+=Math.hypot(pts[sg][0]-pts[sg-1][0], pts[sg][1]-pts[sg-1][1]); cum.push(TL); }
+  function pointAt(dist){
+    dist=((dist%TL)+TL)%TL;
+    var i=1; while(cum[i]<dist) i++;
+    var f=(dist-cum[i-1])/Math.max(1,(cum[i]-cum[i-1]));
+    return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f];
+  }
+  /* precompute each glyph's arc position along the route (nearest path sample), so the light sweeps THROUGH the glyphs like the gold-rope hexagram frames' electric sweep */
+  var SAMP=[];
+  for(var sd=0; sd<TL; sd+=4) SAMP.push([pointAt(sd), sd]);
+  for(var gi3=0; gi3<GLYPHS.length; gi3++){
+    var gg=GLYPHS[gi3], best=1e18, ba=0;
+    for(var sm=0; sm<SAMP.length; sm++){
+      var dx2=gg[0]-SAMP[sm][0][0], dy2=gg[1]-SAMP[sm][0][1], dd=dx2*dx2+dy2*dy2;
+      if(dd<best){ best=dd; ba=SAMP[sm][1]; }
+    }
+    gg.push(ba);
+  }
+  gv.width=Math.round(wr.width*dpr); gv.height=Math.round(wr.height*dpr);
+  gv.style.width=wr.width+'px'; gv.style.height=wr.height+'px';
+  var gtx=gv.getContext('2d'); gtx.setTransform(dpr,0,0,dpr,0,0);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    svg.querySelectorAll('path').forEach(function(pth){
-      var L=pth.getTotalLength(), S=L*0.025;
-      pth.style.strokeDasharray=S+' '+L;
-      pulseAnims.push(pth.animate([{strokeDashoffset:S},{strokeDashoffset:-L}],{duration:24000,iterations:Infinity,easing:'linear'}));
-    });
+    var DUR=30000, t0=performance.now();
+    var frame=function(now){
+      var frac=((now-t0)%DUR)/DUR, headD=frac*TL;
+      gtx.clearRect(0,0,wr.width,wr.height);
+      for(var gi2=0; gi2<GLYPHS.length; gi2++){
+        var g=GLYPHS[gi2], da=headD-g[4]; da=((da%TL)+TL)%TL;
+        if(da<340){
+          var a=Math.pow(1-da/340,1.5);
+          gtx.save(); gtx.globalAlpha=a; gtx.shadowColor='rgba(255,215,110,0.95)'; gtx.shadowBlur=3+9*a;
+          gtx.fillStyle= da<50 ? '#FFF8DC' : '#FFE9A8'; drawGlyph(gtx,g[0],g[1],g[2],g[3]); gtx.restore();
+        }
+      }
+      rafId=requestAnimationFrame(frame);
+    };
+    rafId=requestAnimationFrame(frame);
   }
   wall.dataset.lanes='rows:'+R+' cols:'+C+' hex:'+gi;
 }

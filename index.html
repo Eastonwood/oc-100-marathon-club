@@ -545,22 +545,22 @@ footer{background-size:100% 1.5px}
 .badge-grid .badge-spin-wrap>img:not(.hex-glow),.badge-grid .family-badge-wrap>img:not(.hex-glow){width:100%;height:100%}
 @media (max-width:760px){.badge-grid .badge-spin-wrap,.badge-grid .family-badge-wrap{width:calc(100% + 32px);margin:0 -16px 20px}}
 
-/* Medal wall Heart Bridge chains (preview 2026-12-01): 2-link chains above each medal frame, 3-link chains at its side, scaled to the gaps, tumbling and glowing like the site's other chains, never touching the gold ropes */
+/* Medal wall Heart Bridge chains: 3-link chains above and below each medal frame, 4-link chains at its sides, scaled to the gaps, tumbling and glowing like the site's other chains, never touching the gold ropes */
 .medal-wall .hb-lane{position:absolute;inset:0;pointer-events:none;z-index:4}
 .mw-chain{position:absolute;transform:translate(-50%,-50%);line-height:0}
-.mw2,.mw3{display:inline-flex;align-items:center;perspective:600px;line-height:0}
-.mw2 img,.mw3 img{display:block;width:var(--mw);height:auto;animation:tumbleX 12s linear infinite,chainGlow 2.4s ease-in-out infinite;transform-origin:50% 50%}
-.mw2 .nc-b,.mw3 .nc-b{display:block;width:var(--mw);flex:0 0 auto;margin-left:calc(var(--mw)*-.1406);transform:scaleY(-1);perspective:600px}
-.mw2 .nc-b img,.mw3 .nc-b img{width:100%}
-.mw2 .nc-b img{animation-delay:0s,1.2s}
-.mw3 .nc-b img{animation-delay:0s,.8s}
-.mw3 .nc-c{margin-left:calc(var(--mw)*-.1406);animation-delay:0s,1.6s}
+.mw-chain.mw3h{width:calc(var(--mw)*2.72);height:var(--mw)}
+.mw-chain.mw3v{width:calc(var(--mw)*3.58);height:var(--mw)}
+.mw3h,.mw4{display:inline-flex;align-items:center;perspective:600px;line-height:0}
+.mw3h img,.mw4 img{display:block;width:var(--mw);height:auto;animation:tumbleX 12s linear infinite,chainGlow 2.4s ease-in-out infinite;transform-origin:50% 50%}
+.mw3h .nc-b,.mw4 .nc-b{display:block;width:var(--mw);flex:0 0 auto;margin-left:calc(var(--mw)*-.1406);transform:scaleY(-1);perspective:600px}
+.mw3h .nc-b img,.mw4 .nc-b img{width:100%}
+.mw3h .nc-b img{animation-delay:0s,.8s}
+.mw3h .nc-c{margin-left:calc(var(--mw)*-.1406);animation-delay:0s,1.6s}
+.mw4 .nc-b img{animation-delay:0s,.6s}
+.mw4 .nc-c{margin-left:calc(var(--mw)*-.1406);animation-delay:0s,1.2s}
+.mw4 .nc-d img{animation-delay:0s,1.8s}
 .mw3v{transform:translate(-50%,-50%) rotate(90deg)}
-@media (prefers-reduced-motion: reduce){.mw2 img,.mw3 img{animation:none}}
-
-/* Medal wall hearts: sequential blink from 036, one by one in number order, 3 hearts per second (65 hearts = 21.6667s per pass) */
-@keyframes wall-heart-seq{0%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,215,0,0));transform:scale(1)}0.77%{filter:brightness(1.32) drop-shadow(0 0 12px rgba(255,205,60,.9));transform:scale(1.14)}1.54%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,215,0,0));transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){.medal-slot.empty.heart .medal-heart{animation:none}}
+@media (prefers-reduced-motion: reduce){.mw3h img,.mw4 img{animation:none}}
 </style>
 </head>
 <body>
@@ -1506,7 +1506,7 @@ var rafPending=false;
 function chainHTML(links){
   var h='';
   for(var i=0;i<links;i++){
-    if(i%2===1) h+='<span class="nc-b"><img src="'+MARK+'" alt=""></span>';
+    if(i%2===1) h+='<span class="nc-b'+(i===3?' nc-d':'')+'"><img src="'+MARK+'" alt=""></span>';
     else h+='<img class="'+(i===2?'nc-c':'')+'" src="'+MARK+'" alt="">';
   }
   return h;
@@ -1533,40 +1533,45 @@ function build(){
   /* mark is a square SVG whose visible bridge band is ~27% of its height: size it so the visible strokes keep >=1.5px clear of the gold ropes on both sides */
   var ms=(gw-3)/0.27;
   var cellW=colRight[0]-colLeft[0], cellH=rowBot[0]-rowTop[0];
-  ms=Math.min(ms,(cellW-4)/1.70,(cellH-4)/2.49);
+  ms=Math.min(ms,(cellW-4)/2.49,(cellH-4)/3.27);
   var frag=document.createDocumentFragment();
   for(var r2=0;r2<R;r2++){
     for(var c2=0;c2<C;c2++){
       var cx=(colLeft[c2]+colRight[c2])/2, cy=(rowTop[r2]+rowBot[r2])/2;
       var top=document.createElement('span');
-      top.className='mw-chain mw2';
+      top.className='mw-chain mw3h';
       top.style.left=cx+'px'; top.style.top=laneY[r2]+'px'; top.style.setProperty('--mw',ms+'px');
-      top.innerHTML=chainHTML(2);
+      top.innerHTML=chainHTML(3);
       frag.appendChild(top);
       var side=document.createElement('span');
       side.className='mw-chain mw3v';
       side.style.left=laneX[c2]+'px'; side.style.top=cy+'px'; side.style.setProperty('--mw',ms+'px');
-      side.innerHTML='<span class="mw3">'+chainHTML(3)+'</span>';
+      side.innerHTML='<span class="mw4">'+chainHTML(4)+'</span>';
       frag.appendChild(side);
     }
   }
   /* complete the grid: bottom lane (below the last row) gets a 2-link chain per column, right lane (right of the last column) gets a 3-link chain per row */
   for(var c3=0;c3<C;c3++){
     var bot=document.createElement('span');
-    bot.className='mw-chain mw2';
+    bot.className='mw-chain mw3h';
     bot.style.left=((colLeft[c3]+colRight[c3])/2)+'px'; bot.style.top=laneY[R]+'px'; bot.style.setProperty('--mw',ms+'px');
-    bot.innerHTML=chainHTML(2);
+    bot.innerHTML=chainHTML(3);
     frag.appendChild(bot);
   }
   for(var r3=0;r3<R;r3++){
     var rgt=document.createElement('span');
     rgt.className='mw-chain mw3v';
     rgt.style.left=laneX[C]+'px'; rgt.style.top=((rowTop[r3]+rowBot[r3])/2)+'px'; rgt.style.setProperty('--mw',ms+'px');
-    rgt.innerHTML='<span class="mw3">'+chainHTML(3)+'</span>';
+    rgt.innerHTML='<span class="mw4">'+chainHTML(4)+'</span>';
     frag.appendChild(rgt);
   }
   layer.appendChild(frag);
   wall.dataset.chains='rows:'+R+' cols:'+C+' ms:'+ms.toFixed(1);
+  /* Pin every chain (and medal-heart) animation to the page clock: browsers start CSS animations when a row is first painted, so rows that scroll into view later would otherwise tumble out of phase and look different sizes. startTime=0 keeps every chain in the wall in the same phase at the same moment. */
+  requestAnimationFrame(function(){
+    layer.querySelectorAll('img').forEach(function(im){ im.getAnimations().forEach(function(a){ try{ a.startTime=0; }catch(e){} }); });
+    wall.querySelectorAll('.medal-heart').forEach(function(im){ im.getAnimations().forEach(function(a){ try{ a.startTime=0; }catch(e){} }); });
+  });
 }
 function schedule(){ if(rafPending) return; rafPending=true; requestAnimationFrame(function(){ rafPending=false; build(); }); }
 if(document.readyState==='complete') build(); else window.addEventListener('load', build);

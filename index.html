@@ -349,6 +349,13 @@ html[lang="en"] .hb-arc-word:nth-of-type(6){left:75.8%;top:35.8%}
 .fc-bl{left:-8px;bottom:-8px;transform:scaleY(-1)}.fc-br{right:-8px;bottom:-8px;transform:scale(-1,-1)}
 .fleur-mark{padding:0 0 10px}
 .fleur-mark img{width:54px;height:auto;display:block}
+.fleur-band{position:relative;width:min(600px,94vw);aspect-ratio:600/128;margin:0 auto}
+.fleur-band img{position:absolute;display:block}
+.fleur-band .fb-fleur{width:17%;height:auto;top:50%;transform:translateY(-50%)}
+.fleur-band .fb-h{width:10%;height:auto;animation:row-heart-blink 2.4s ease-in-out infinite}
+.fleur-band .fb-h.top{top:0}
+.fleur-band .fb-h.bot{bottom:0}
+@media (prefers-reduced-motion: reduce){.fleur-band .fb-h{animation:none}}
 .xmas-garland{display:flex;justify-content:center;padding:8px 0 0}
 .xmas-garland img{width:min(1150px,97vw);height:auto}
 .dec-crown{display:flex;justify-content:center;padding:2px 0 10px}
@@ -827,17 +834,10 @@ footer{background-size:100% 1.5px}
     <div class="en">First 35 Medals · All 35 finisher medals</div>
   </div></section>
 <div class="hb-duo" aria-hidden="true"><img class="duo-a" src="images/seven-fold-mark-v3.svg" alt=""><span class="duo-b"><img src="images/seven-fold-mark-v3.svg" alt=""></span></div>
-<section class="moved-motto-sec">
-  <div class="wrap" style="text-align:center;padding:18px 0 2px">
-    <div class="badge-motto-wrap moved"><h3 data-i18n="badge1Title" translate="no" class="notranslate">一家人 · 一條心 · 一輩子 · 一百馬</h3>
-        <div class="badge-hearts-row" aria-hidden="true"><span class="bh"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div>
-        </div>
-  </div>
-</section>
 <section id="calendar">
   <div class="wrap">
     <div class="sec-head">
-      <div class="fleur-mark"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"></div>
+      <div class="fleur-band" aria-hidden="true"><img class="fb-fleur" style="left:15.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-fleur" style="left:40.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-fleur" style="left:65.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:6.5%;animation-delay:0s" src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:6.5%;animation-delay:0.3s" src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:31.5%;animation-delay:0.6s" src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:31.5%;animation-delay:0.9s" src="images/embroidered-heart-green.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:56.5%;animation-delay:1.2s" src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:56.5%;animation-delay:1.8s" src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:81.5%;animation-delay:1.5s" src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:81.5%;animation-delay:2.1s" src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></div>
       <h2 data-i18n="calTitle">2027 賽程</h2>
       <div class="en">2027 Race Calendar</div>
       <p data-i18n="calIntro">俱樂部每年固定參加四場全馬：2 月 Surf City、3 月 Los Angeles、5 月 OC、10 月 Long Beach。</p>
@@ -1074,17 +1074,10 @@ footer{background-size:100% 1.5px}
 </section>
 
 <div class="hb-duo hb-duo2" aria-hidden="true"><img class="duo-a tum" src="images/seven-fold-mark-v3.svg" alt=""><span class="duo-b"><img class="tum" src="images/seven-fold-mark-v3.svg" alt=""></span></div>
-<section class="moved-motto-sec">
-  <div class="wrap" style="text-align:center;padding:18px 0 2px">
-    <div class="badge-motto-wrap spaced moved"><h3 data-i18n="badge2Title">善良 · 誠實 · 勤奮 · 堅持</h3>
-        <div class="badge-hearts-row" aria-hidden="true"><span class="bh"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div>
-        </div>
-  </div>
-</section>
 <section id="sponsor">
   <div class="wrap">
     <div class="sec-head">
-      <div class="fleur-mark"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"><img src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true" style="width:64px;height:auto"></div>
+      <div class="fleur-band" aria-hidden="true"><img class="fb-fleur" style="left:15.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-fleur" style="left:40.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-fleur" style="left:65.5%" src="images/royal-fleur-de-lis.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:6.5%;animation-delay:0s" src="images/embroidered-heart-red.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:6.5%;animation-delay:0.3s" src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:31.5%;animation-delay:0.6s" src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:31.5%;animation-delay:0.9s" src="images/embroidered-heart-green.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:56.5%;animation-delay:1.2s" src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:56.5%;animation-delay:1.8s" src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"><img class="fb-h top" style="left:81.5%;animation-delay:1.5s" src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"><img class="fb-h bot" style="left:81.5%;animation-delay:2.1s" src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></div>
       <h2 data-i18n="sponsorTitle">贊助與合作</h2>
       <div class="en">Sponsorship</div>
       <p data-i18n="sponsorIntro">俱樂部正在尋找志同道合的企業與個人夥伴，共同擴大科學運動與健康生活方式的社會影響力。</p>

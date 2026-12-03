@@ -71,6 +71,10 @@
   .nav-in img.nav-mark{width:auto;border-radius:0;object-fit:contain}
   .nav-in img.nav-dragon{width:54px;height:54px;border-radius:0;object-fit:contain}
   .nav-in img.nav-family{width:48px;height:48px;border-radius:0;object-fit:contain}
+.nav-badge-wrap{position:relative;display:inline-block;line-height:0;flex:0 0 auto;align-self:center}
+.nav-badge-wrap .nav-dragon,.nav-badge-wrap .nav-family{display:block}
+.nav-badge-wrap .hex-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;border-radius:0;object-fit:contain}
+.nav-badge-wrap .hex-glow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;border-radius:0;object-fit:contain}
   .nav-badges{display:contents}
   .nav-name{color:#f3ecd9;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap}
   .nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
@@ -568,9 +572,9 @@ footer{background-size:100% 1.5px}
 <nav>
   <div class="nav-in">
     <div class="nav-badges">
-    <img class="nav-dragon" src="images/dragon-badge-unified-v3.jpg" alt="七彩祥龍徽章" data-i18n-alt="navBadgeAlt">
+    <span class="nav-badge-wrap"><img class="nav-dragon" src="images/dragon-badge-unified-v3.jpg" alt="七彩祥龍徽章" data-i18n-alt="navBadgeAlt"><img class="hex-frame" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"></span>
     <span class="nav-chain" role="img" aria-label="渡假俱樂部品牌標記 — 七折七彩線條"><img src="images/seven-fold-mark-v3.svg" alt=""><span class="nc-b"><img src="images/seven-fold-mark-v3.svg" alt=""></span><img class="nc-c" src="images/seven-fold-mark-v3.svg" alt=""></span>
-    <img class="nav-family" src="images/family-badge-jbhd-v2.jpg" alt="JBHD 家族文化徽章">
+    <span class="nav-badge-wrap"><img class="nav-family" src="images/family-badge-jbhd-v2.jpg" alt="JBHD 家族文化徽章"><img class="hex-frame" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"><img class="hex-glow" src="images/hexagram-frame-rainbow-v1.png" alt="" aria-hidden="true"></span>
     </div>
     <span class="nav-name">OC 100 MARATHON CLUB</span>
     <div class="nav-links">

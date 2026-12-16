@@ -4,6 +4,6 @@
 <line x1="323.4" y1="396" x2="449.1" y2="628" stroke="#FFD400" stroke-width="56" stroke-linecap="round"/>
 <line x1="449.1" y1="628" x2="574.8" y2="396" stroke="#00A651" stroke-width="56" stroke-linecap="round"/>
 <line x1="574.8" y1="396" x2="700.5" y2="628" stroke="#0072CE" stroke-width="56" stroke-linecap="round"/>
-<line x1="700.5" y1="628" x2="826.2" y2="396" stroke="#7B2CBF" stroke-width="56" stroke-linecap="round"/>
-<line x1="826.2" y1="396" x2="951.9" y2="628" stroke="#E30613" stroke-width="56" stroke-linecap="round"/>
+<line x1="700.5" y1="628" x2="826.2" y2="396" stroke="#2E2A8C" stroke-width="56" stroke-linecap="round"/>
+<line x1="826.2" y1="396" x2="951.9" y2="628" stroke="#7B2CBF" stroke-width="56" stroke-linecap="round"/>
 </svg>

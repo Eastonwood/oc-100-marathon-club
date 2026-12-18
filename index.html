@@ -70,13 +70,13 @@
   .nav-in img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:none}
   .nav-in img.nav-mark{width:auto;border-radius:0;object-fit:contain}
   .nav-in img.nav-dragon{width:56px;height:56px;border-radius:0;object-fit:contain}
-  .nav-badge-wrap.nav-taiji{width:84px;aspect-ratio:1251/1235}
+  .nav-badge-wrap.nav-taiji{width:100px;aspect-ratio:1/1}
   .nav-taiji-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
   .nav-taiji-in video{width:77%;aspect-ratio:1/1;object-fit:cover;display:block}
   .nav-in img.nav-taiji-frame-img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0}
   .nav-badge-wrap>img.nav-fam-hex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0;animation:hexSweep 3s linear infinite;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 6px rgba(255,214,110,.95));-webkit-mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg)}
   @media (prefers-reduced-motion: reduce){.nav-badge-wrap>img.nav-fam-hex{animation:none}}
-  .nav-in img.nav-family{width:84px;height:84px;border-radius:0;object-fit:contain}
+  .nav-in img.nav-family{width:100px;height:100px;border-radius:0;object-fit:contain}
 .nav-badge-wrap{position:relative;display:inline-block;line-height:0;flex:0 0 auto;align-self:center}
 .nav-badge-wrap .nav-dragon,.nav-badge-wrap .nav-family{display:block}
 .nav-badge-wrap .hex-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;border-radius:0;object-fit:contain}
@@ -603,7 +603,7 @@ footer{background-size:100% 1.5px}
 .nav-in img.nav-crown{width:84px;height:auto;border-radius:0;object-fit:contain;border:none;display:block}
 .nav-centre-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto;align-self:center}
 .nav-in img.nav-weioo{display:block;width:84px;height:auto;border-radius:0;border:none}
-.nav-in img.nav-weioo{animation:weiooBreathe 2.4s ease-in-out infinite}.nav-royal-wrap{position:relative;display:block;width:84px;flex:0 0 auto;line-height:0;perspective:230px;animation:weiooBreathe 2.4s ease-in-out infinite}.nav-in img.nav-weioo-royal{display:block;width:100%;height:auto;border-radius:0;border:none}.nav-royal-wrap>img.nav-bridge{position:absolute;height:auto;border-radius:0;border:none;pointer-events:none}.nav-royal-wrap>img.nav-bridge-top{left:6.43%;top:56.96%;width:87.13%;animation:bridgeFlipUp 6s linear infinite}.nav-royal-wrap>img.nav-bridge-bot{left:12.56%;top:83.76%;width:74.45%;animation:bridgeFlipDown 6s linear infinite}@keyframes bridgeFlipUp{from{transform:rotateX(0deg)}to{transform:rotateX(360deg)}}@keyframes bridgeFlipDown{from{transform:rotateX(0deg)}to{transform:rotateX(-360deg)}}@media (prefers-reduced-motion:reduce){.nav-in img.nav-weioo-royal{animation:none}.nav-royal-wrap{animation:none}.nav-bridge{animation:none}}
+.nav-in img.nav-weioo{animation:weiooBreathe 2.4s ease-in-out infinite}.nav-royal-wrap{position:relative;display:block;width:100px;flex:0 0 auto;line-height:0;perspective:230px;animation:weiooBreathe 2.4s ease-in-out infinite}.nav-in img.nav-weioo-royal{display:block;width:100%;height:auto;border-radius:0;border:none}.nav-royal-wrap>img.nav-bridge{position:absolute;height:auto;border-radius:0;border:none;pointer-events:none}.nav-royal-wrap>img.nav-bridge-top{left:6.43%;top:56.62%;width:87.13%;animation:bridgeFlipUp 6s linear infinite}.nav-royal-wrap>img.nav-bridge-bot{left:12.56%;top:82.11%;width:74.45%;animation:bridgeFlipDown 6s linear infinite}@keyframes bridgeFlipUp{from{transform:rotateX(0deg)}to{transform:rotateX(360deg)}}@keyframes bridgeFlipDown{from{transform:rotateX(0deg)}to{transform:rotateX(-360deg)}}@media (prefers-reduced-motion:reduce){.nav-in img.nav-weioo-royal{animation:none}.nav-royal-wrap{animation:none}.nav-bridge{animation:none}}
 @keyframes weiooBreathe{0%,100%{filter:brightness(1) drop-shadow(0 0 2px rgba(255,214,110,.35))}50%{filter:brightness(1.14) drop-shadow(0 0 8px rgba(255,214,110,.8))}}
 @media (prefers-reduced-motion:reduce){.nav-in img.nav-weioo{animation:none}}
 .nav-crown-wrap .gem-sparkle{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
@@ -624,7 +624,7 @@ footer .payee-blink{animation:none;color:#ffd700}
   <div class="nav-in">
     <div class="nav-badges">
     <span class="nav-badge-wrap nav-taiji"><span class="nav-taiji-in"><video autoplay muted loop playsinline preload="auto" poster="images/taiji-bagua-badge-v11.jpg" aria-label="七彩祥龍太極八卦徽章"><source src="images/taiji-bagua-spin-v13-hd.mp4" type="video/mp4"></video></span><img class="nav-taiji-frame-img" src="images/royal-frame-scroll-v1.png" alt="" aria-hidden="true"></span>
-    <span class="nav-centre-col"><span class="nav-royal-wrap"><img class="nav-weioo-royal" src="images/weioo-crown-royal-base-v2.png" alt="皇冠 · WEIOO · 七彩心橋皇家框徽章"><img class="nav-bridge nav-bridge-top" src="images/weioo-bridge-top-v2.png" alt="" aria-hidden="true"><img class="nav-bridge nav-bridge-bot" src="images/weioo-bridge-bot-v2.png" alt="" aria-hidden="true"></span></span>
+    <span class="nav-centre-col"><span class="nav-royal-wrap"><img class="nav-weioo-royal" src="images/weioo-crown-royal-base-v3.png" alt="皇冠 · WEIOO · 七彩心橋皇家框徽章"><img class="nav-bridge nav-bridge-top" src="images/weioo-bridge-top-v3.png" alt="" aria-hidden="true"><img class="nav-bridge nav-bridge-bot" src="images/weioo-bridge-bot-v3.png" alt="" aria-hidden="true"></span></span>
     <span class="nav-badge-wrap"><img class="nav-family" src="images/family-badge-jbhd-v6-framed-shiny.jpg" alt="JBHD 家族文化徽章"><img class="nav-fam-hex" src="images/nav-family-hexband-glow-v1.png" alt="" aria-hidden="true"></span>
     </div>
     <span class="nav-name">OC 100 MARATHON CLUB</span>

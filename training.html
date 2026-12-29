@@ -103,9 +103,23 @@
   .soon span{display:block;font-size:12.5px;letter-spacing:.28em;color:#93a5c4;text-transform:uppercase;margin-top:8px}
   .soon p{color:var(--ink-soft);font-size:14.5px;margin-top:12px}
 
-  footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#93a5c4;font-size:13px}
-  footer a{color:#cfd9ec;text-decoration:none}
-  footer a:hover{color:var(--gold-bright)}
+  footer{border-top:1px solid var(--line);padding:28px 20px 34px;text-align:center}
+  .foot-close{text-align:center}
+  .foot-url{display:inline-block;color:var(--gold);text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.05em;line-height:1.6}
+  .foot-url:hover{text-decoration:underline}
+  .foot-hearts-row{display:flex;align-items:center;margin:10px auto 0}
+  .foot-hearts-row .bh{flex:1;display:flex;justify-content:center;min-width:0}
+  .foot-hearts-row img{width:28px;height:28px;display:block;border-radius:0;animation:row-heart-blink 2.4s ease-in-out infinite}
+  .foot-hearts-row .bh:nth-child(1) img{animation-delay:0s}
+  .foot-hearts-row .bh:nth-child(2) img{animation-delay:.3s}
+  .foot-hearts-row .bh:nth-child(3) img{animation-delay:.6s}
+  .foot-hearts-row .bh:nth-child(4) img{animation-delay:.9s}
+  .foot-hearts-row .bh:nth-child(5) img{animation-delay:1.2s}
+  .foot-hearts-row .bh:nth-child(6) img{animation-delay:1.5s}
+  .foot-hearts-row .bh:nth-child(7) img{animation-delay:1.8s}
+  .foot-hearts-row .bh:nth-child(8) img{animation-delay:2.1s}
+  @keyframes row-heart-blink{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,215,0,0));transform:scale(1)}50%{filter:brightness(1.32) drop-shadow(0 0 12px rgba(255,205,60,.9));transform:scale(1.14)}}
+  @media (prefers-reduced-motion: reduce){.foot-hearts-row img{animation:none}}
 </style>
 </head>
 <body>
@@ -247,7 +261,10 @@
 </section>
 
 <footer>
-  OC 100 Marathon Club · <a href="index.html">www.oc100marathonclub.com</a>
+  <div class="foot-close">
+    <a class="foot-url" href="index.html">www.oc100marathonclub.com</a>
+    <div class="foot-hearts-row" aria-hidden="true"><span class="bh"><img src="images/embroidered-heart-red.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-rblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-orange-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-green.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-pink.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-yellow-v2.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-lblue.png" alt="" aria-hidden="true"></span><span class="bh"><img src="images/embroidered-heart-purple.png" alt="" aria-hidden="true"></span></div>
+  </div>
 </footer>
 
 <script>
@@ -277,6 +294,29 @@
     window.addEventListener('resize',sync);
     window.addEventListener('load',sync);
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sync);
+  })();
+</script>
+<script>
+  // Footer closing block (settled 2026-12-29): the eight-hearts row is set to the
+  // exact rendered width of the www.oc100marathonclub.com line above it, both
+  // centred on the same axis; hearts use the site's row-heart-blink sequence.
+  (function(){
+    var url=document.querySelector('.foot-url');
+    var row=document.querySelector('.foot-hearts-row');
+    if(!url||!row) return;
+    function fsync(){
+      var r=url.getBoundingClientRect();
+      var ls=parseFloat(getComputedStyle(url).letterSpacing);
+      if(isNaN(ls)) ls=0;
+      var w=r.width-ls;
+      row.style.width=w+'px';
+      var hs=Math.min(28,w/8);
+      row.querySelectorAll('img').forEach(function(im){ im.style.width=hs+'px'; im.style.height=hs+'px'; });
+    }
+    fsync();
+    window.addEventListener('resize',fsync);
+    window.addEventListener('load',fsync);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fsync);
   })();
 </script>
 <script>

@@ -55,12 +55,13 @@
       linear-gradient(180deg,var(--navy-2),var(--navy) 55%,#060f22);
     text-align:center;padding:52px 20px 44px;border-bottom:3px solid var(--gold);
   }
-  .page-head h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(28px,5.4vw,44px);letter-spacing:.08em;line-height:1.3;color:#fff}
-  .page-head .en{font-size:12.5px;letter-spacing:.3em;color:#93a5c4;text-transform:uppercase;margin-top:10px}
-  .page-head .motto{margin:24px auto 0;font-size:clamp(16px,3.8vw,21px);font-weight:700;color:var(--gold-bright);letter-spacing:.42em;text-indent:.42em;line-height:1.6;white-space:nowrap}
+  .page-head h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(28px,5.4vw,44px);letter-spacing:.08em;text-indent:.04em;line-height:1.3;color:var(--gold)}
+  .page-head .en{font-size:12.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:10px}
+  .page-head .motto{display:flex;justify-content:space-between;margin:24px auto 0;width:min(778.4px,86.49%);font-size:clamp(16px,3.8vw,21px);font-weight:700;color:var(--gold-bright);line-height:1.6;white-space:nowrap}
+  .page-head .motto .mw{flex:none}
   .preview-note{display:inline-block;margin-top:18px;font-size:12.5px;color:#aebbd6;border:1px solid #33507f;border-radius:999px;padding:4px 14px;letter-spacing:.06em}
-  .head-badge{width:140px;height:auto;margin:0 auto 20px}
-  @media (max-width:560px){.head-badge{width:110px}}
+  .head-badge{width:187px;height:auto;margin:0 auto 20px}
+  @media (max-width:560px){.head-badge{width:119px}}
   .head-strip{width:100%;max-width:900px;height:auto;margin:24px auto 0}
 
   /* ---------- sections ---------- */
@@ -118,9 +119,9 @@
 
 <header class="page-head">
   <img class="head-badge" src="images/training-badge-1oo.jpg" alt="OC 100 Marathon Club 徽章 / Club badge">
-  <h1>訓練視頻</h1>
+  <h1><span class="title-text">訓練視頻</span></h1>
   <div class="en">Training Videos</div>
-  <p class="motto">熱愛 · 家庭 · 科學 · 自律</p>
+  <p class="motto"><span class="mw">熱愛</span><span class="mw">家庭</span><span class="mw">科學</span><span class="mw">自律</span></p>
   <img class="head-strip" src="images/training-name-bridge.jpg" alt="OC 100 MARATHON CLUB INC. — 七彩心橋 / Rainbow Heart Bridge">
 </header>
 
@@ -249,6 +250,35 @@
   OC 100 Marathon Club · <a href="index.html">www.oc100marathonclub.com</a>
 </footer>
 
+<script>
+  // Header alignment (settled 2026-12-29): badge rendered width = title text width;
+  // motto row spans the gold club-name lettering width inside the strip image
+  // (lettering measured by pixel analysis at x 80..1123 of the 1206px-wide strip).
+  (function(){
+    var badge=document.querySelector('.head-badge');
+    var title=document.querySelector('.page-head h1 .title-text');
+    var strip=document.querySelector('.head-strip');
+    var motto=document.querySelector('.page-head .motto');
+    var head=document.querySelector('.page-head');
+    if(!badge||!title||!strip||!motto||!head) return;
+    function sync(){
+      var tr=title.getBoundingClientRect();
+      var ls=parseFloat(getComputedStyle(title).letterSpacing);
+      if(isNaN(ls)) ls=0;
+      badge.style.width=(tr.width-ls)+'px';
+      var sr=strip.getBoundingClientRect();
+      var padL=parseFloat(getComputedStyle(head).paddingLeft)||0;
+      var headLeft=head.getBoundingClientRect().left;
+      motto.style.width=(sr.width*1043/1206)+'px';
+      motto.style.marginLeft=((sr.left+sr.width*80/1206)-headLeft-padL)+'px';
+      motto.style.marginRight='0px';
+    }
+    sync();
+    window.addEventListener('resize',sync);
+    window.addEventListener('load',sync);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sync);
+  })();
+</script>
 <script>
   document.querySelectorAll('.series-tabs button').forEach(function(btn){
     btn.addEventListener('click', function(){

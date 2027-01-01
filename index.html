@@ -127,18 +127,17 @@
   }
   @media (max-width:560px){
     .hero-pledge{padding:14px 16px}
-    .hero-pledge .pledge-line{font-size:15.5px}
     .hero-pledge .pledge-frame,.hero-pledge .pledge-glow{inset:-16px;border-width:16px}
   }
   .hero-pledge .pledge-line{
     font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-    font-weight:700;color:var(--gold-bright);font-size:clamp(15px,4.6vw,22px);letter-spacing:.08em;line-height:1.6;white-space:nowrap;
+    font-weight:700;color:var(--gold-bright);font-size:min(20px,3.8vw);letter-spacing:.05em;line-height:1.6;white-space:nowrap;
   }
   .hero-pledge .pledge-frame,.hero-pledge .pledge-glow{
     position:absolute;inset:-26px;border:26px solid transparent;pointer-events:none;
   }
   .hero-pledge .pledge-frame{border-image:url(images/hexframe-goldrope-v3.png) 140 round}
-  .hero-pledge .pledge-glow{border-image:url(images/hexagram-frame-rainbow-v1.png) 90 round;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 6px rgba(255,214,110,.95));-webkit-mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);animation:hexSweep 3s linear infinite}
+  .hero-pledge .pledge-glow{border-image:url(images/hexagram-frame-rainbow-v1.png) 90 round;filter:brightness(2.1) saturate(1.25);-webkit-mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);mask-image:conic-gradient(from var(--ang),transparent 0deg,transparent 250deg,rgba(0,0,0,.35) 300deg,rgba(0,0,0,.85) 338deg,#000 356deg,transparent 360deg);animation:hexSweep 3s linear infinite}
   @media (prefers-reduced-motion: reduce){.hero-pledge .pledge-glow{animation:none}}
   .hero h1{
     font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800;
